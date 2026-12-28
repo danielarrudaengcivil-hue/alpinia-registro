@@ -30,6 +30,7 @@ ul{list-style:none;margin:0;padding:0}ul li{display:flex;gap:12px;align-items:ce
 ul i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--line)}ul .n i{background:#2438a0}ul .u i{background:#c8141c}ul .n b{font-weight:700}ul b{font-weight:500;display:block}ul small{color:var(--mut);font-size:14px}
 #aj{padding:0 6px}#aj summary{padding:14px 4px;color:var(--mut);font-size:15px;cursor:pointer}
 #msg{color:var(--erro);font-weight:600;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 18px;margin:0 0 12px}#msg:empty{display:none}#msg.ok{color:var(--az)}
+#enc{position:fixed;inset:0;z-index:40;background:var(--bg);padding-top:env(safe-area-inset-top);box-shadow:inset 0 env(safe-area-inset-top) #c8141c}#enc iframe{display:block;border:0;width:100%;height:100%}#est{padding:34vh 24px 16px;margin:0;text-align:center;font-weight:600}#efe{width:180px;margin:0 auto}#enc:has(iframe) :is(#est,#efe){display:none}
 /* abertura animada: a mesma do app de gestão (capa.css) */
 .com-capa{overflow:hidden}
 #capa{--c:#2438a0;--pp:light-dark(#fff,#1a2145);--tt:light-dark(#1b2452,#f1f3ff);--ss:light-dark(#566089,#b4bce0);--mola:cubic-bezier(.34,1.56,.64,1)}
@@ -74,7 +75,7 @@ ul i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--line)}u
 <div class="cg">
 <a class="b-conformidades" style="--n:0" href="https://claude.ai/artifact/1LmSqjpFjLYJc5VhuGVvG2#conformidades" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2" /><path pathLength="1" d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2" /><path pathLength="1" d="M9 12l.01 0" /><path pathLength="1" d="M13 12l2 0" /><path pathLength="1" d="M9 16l.01 0" /><path pathLength="1" d="M13 16l2 0" /></svg></span><span class="cx"><b>Não conformidades</b><small>Ver e registrar</small></span></a>
 <a class="b-blocos" style="--n:1" href="https://claude.ai/artifact/1LmSqjpFjLYJc5VhuGVvG2#blocos" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M8 9l5 5v7h-5v-4m0 4h-5v-7l5 -5m1 1v-6a1 1 0 0 1 1 -1h10a1 1 0 0 1 1 1v17h-8" /><path pathLength="1" d="M13 7l0 .01" /><path pathLength="1" d="M17 7l0 .01" /><path pathLength="1" d="M17 11l0 .01" /><path pathLength="1" d="M17 15l0 .01" /></svg></span><span class="cx"><b>Blocos</b><small>Escolher o apartamento</small></span></a>
-<a class="b-encomendas" style="--n:2" href="../encomendas/" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"/><path pathLength="1" d="M12 12l8 -4.5"/><path pathLength="1" d="M12 12l0 9"/><path pathLength="1" d="M12 12l-8 -4.5"/><path pathLength="1" d="M16 5.25l-8 4.5"/></svg></span><span class="cx"><b>Encomendas</b><small>Receber e dar baixa</small></span></a>
+<a class="b-encomendas" style="--n:2" href="#encomendas"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5"/><path pathLength="1" d="M12 12l8 -4.5"/><path pathLength="1" d="M12 12l0 9"/><path pathLength="1" d="M12 12l-8 -4.5"/><path pathLength="1" d="M16 5.25l-8 4.5"/></svg></span><span class="cx"><b>Encomendas</b><small>Receber e dar baixa</small></span></a>
 <a class="b-baixa" style="--n:2" href="https://claude.ai/artifact/1LmSqjpFjLYJc5VhuGVvG2#baixa" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path pathLength="1" d="M9 12l2 2l4 -4" /></svg></span><span class="cx"><b>Vistoria final</b><small>Conferir e encerrar</small></span></a>
 <a class="b-ocorrencias" style="--n:3" href="https://claude.ai/artifact/1LmSqjpFjLYJc5VhuGVvG2#ocorrencias" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 9v4" /><path pathLength="1" d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /><path pathLength="1" d="M12 16h.01" /></svg></span><span class="cx"><b>Ocorrências</b><small>Notificação e multa</small></span></a>
 </div>
@@ -87,6 +88,7 @@ ul i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--line)}u
 <a class="b-detalhado" style="--n:9" href="https://claude.ai/artifact/1LmSqjpFjLYJc5VhuGVvG2#detalhado" target="_blank" rel="noopener"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M13 5h8" /><path pathLength="1" d="M13 9h5" /><path pathLength="1" d="M13 15h8" /><path pathLength="1" d="M13 19h5" /><path pathLength="1" d="M3 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /><path pathLength="1" d="M3 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /></svg></span><span class="cx"><b>Detalhado</b></span></a>
 </div>
 </nav>
+<div id="enc" role="dialog" aria-modal="true" aria-label="Encomendas" hidden><p id="est" role="status"></p><button id="efe" type="button">Voltar</button></div>
 <header><img src="../icone-192.png" alt=""><div><small>Jardim Paradiso Alpínia</small><h1>Administração</h1></div></header>
 <main>
 <section id="inst" hidden></section>
@@ -166,7 +168,18 @@ $('bl').onclick = () => { const p = Notification.requestPermission(); // tem de 
     const s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: await guarda.le('pub') }); await pede({ aviso: 'ligar', chave, endereco: s.endpoint }); await tela(); diz('Avisos ligados.', true); }); };
 $('bd').onclick = () => ocupa($('bd'), 'Desligando…', async () => { const s = await reg.pushManager.getSubscription(); await pede({ aviso: 'desligar', chave, endereco: s.endpoint }); await s.unsubscribe(); await tela(); diz('Avisos desligados neste celular.', true); });
 $('capa').onclick = e => { const b = e.target.closest('a'); if (!b) return; b.classList.add('vai'); setTimeout(() => b.classList.remove('vai'), 320);
+  if (b.hash === '#encomendas') { e.preventDefault(); setTimeout(() => Encomendas.abre(), 200); return; }
   if (b.hash === '#avisos') { e.preventDefault(); setTimeout(() => { vista = 'avisos'; diz(); pronto(); scrollTo(0, 0); atualiza().catch(x => diz(x.message)); }, 220); } };
+// Encomendas dentro do app: o Google confere que este celular já está ligado e devolve a chave, sem pedir senha
+const gd = (k, v) => { try { if (v) localStorage.setItem(k, v); return localStorage.getItem(k); } catch { return ''; } };
+window.Encomendas = {
+  async renova() { const r = await pede({ aviso: 'encomendas', chave: await guarda.le('chave') }, 60000); gd('enc_chave', r.chave); gd('enc_nome', r.nome); },
+  async abre() { $('enc').hidden = false; if ($('enc').querySelector('iframe')) return; $('est').textContent = 'Abrindo as encomendas…';
+    try { if (!gd('enc_chave') || !gd('enc_nome')) await this.renova(); if ($('enc').hidden) return; const f = document.createElement('iframe'); f.title = 'Encomendas'; f.allow = 'camera'; f.src = '../encomendas/'; $('enc').append(f); }
+    catch (x) { $('est').textContent = x.message; } },
+  fecha() { $('enc').hidden = true; $('enc').querySelector('iframe')?.remove(); }
+};
+$('efe').onclick = () => Encomendas.fecha();
 $('vt').onclick = () => { vista = 'capa'; diz(); pronto(); };
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; if (reg) abre(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && reg) abre(); });

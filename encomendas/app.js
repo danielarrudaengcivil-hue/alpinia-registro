@@ -6,23 +6,26 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
 const novoId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), x => (x % 36).toString(36)).join('');
 const norm = t => String(t || '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Z0-9]/g, '');
 const so = t => String(t || '').replace(/\D/g, ''), diz = m => { $('msg').textContent = m || ''; };
+// aberta dentro do Alpínia Administração: quem entra e quem fecha é o app
+let APP = null; try { if (parent !== window) APP = parent.Encomendas || null; } catch { }
+if (APP) document.documentElement.classList.add('emb');
 let chave = LS.g('enc_chave'), eu = LS.g('enc_nome'), D = { espera: [], entregues: [], tel: {}, nomes: {} }, atual = '';
 
 /* ---------- servidor ---------- */
-async function pede(d, prazo = 60000) {
+async function pede(d, prazo = 60000, de) {
   const c = new AbortController(), t = setTimeout(() => c.abort(), prazo); let r;
   try { r = await (await fetch(ENVIO, { method: 'POST', body: JSON.stringify({ ...d, chave }), signal: c.signal })).json(); }
   catch { throw new Error('Sem resposta. Confira a internet e tente de novo.'); } finally { clearTimeout(t); }
-  if (r.entrar) { telaEntrar(); throw new Error(r.erro); }
+  if (r.entrar) { if (APP) { await APP.renova(); chave = LS.g('enc_chave'); if (!de) return pede(d, prazo, true); throw new Error('Não consegui entrar. Feche e abra o app de novo.'); } telaEntrar(); throw new Error(r.erro); }
   if (!r.ok) throw new Error(String(r.erro || '').replace(/^(Error|Exception):\s*/, '') || 'Não deu certo. Tente de novo.');
   return r;
 }
 async function ocupa(b, texto, f) { const a = b.textContent; b.disabled = true; b.textContent = texto; diz(); try { return await f(); } catch (e) { diz(e.message); } finally { b.disabled = false; b.textContent = a; } }
 
 /* ---------- telas ---------- */
-function mostra(t) { if (cam) fechaCam(); atual = t; diz(); TELAS.forEach(x => { $(x).hidden = x !== t; }); $('topo').hidden = t === 'login'; $('topo').textContent = t === 'casa' ? 'Sair' : 'Voltar'; $('sub').textContent = t === 'login' ? 'Setor administrativo' : eu; scrollTo(0, 0); }
+function mostra(t) { if (cam) fechaCam(); atual = t; diz(); TELAS.forEach(x => { $(x).hidden = x !== t; }); $('topo').hidden = t === 'login'; $('topo').textContent = t === 'casa' ? (APP ? 'Início' : 'Sair') : 'Voltar'; $('sub').textContent = t === 'login' ? 'Setor administrativo' : eu; scrollTo(0, 0); }
 function casa(novo) { mostra('casa'); pinta(); if (novo !== false) carrega(); }
-$('topo').onclick = () => atual === 'casa' ? telaEntrar() : casa();
+$('topo').onclick = () => atual !== 'casa' ? casa() : APP ? APP.fecha() : telaEntrar();
 
 let quem = '';
 const marca = id => { quem = id; for (const b of $('quem').children) b.setAttribute('aria-pressed', b.dataset.id === id); };
@@ -183,4 +186,11 @@ function corrige(x) {
 $('msal').onclick = () => { const un = mun.val(); if (!un) return diz('Escolha o apartamento certo.'); ocupa($('msal'), 'Salvando…', async () => { await pede({ acao: 'encMudar', id: M.id, un }); casa(); }); };
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden && atual === 'casa') carrega(); });
-chave && eu ? casa() : telaEntrar();
+// vindo do app de gestão: o passe do endereço vale uma vez e some da barra na hora
+async function porPasse(passe) {
+  mostra('login'); $('quem').replaceChildren(); $('qn').textContent = 'Abrindo…'; $('login').inert = true;
+  try { const r = await pede({ acao: 'encPasse', passe }); chave = r.chave; eu = r.nome; LS.s('enc_chave', chave); LS.s('enc_nome', eu); casa(); }
+  catch (e) { if (chave && eu) casa(); else { await telaEntrar(); diz(e.message); } } finally { $('login').inert = false; }
+}
+const passe = (/^#p=([a-z0-9]{32})$/.exec(location.hash) || [])[1]; if (passe) history.replaceState(null, '', location.pathname);
+if (passe && !APP) porPasse(passe); else if (chave && eu) casa(); else if (APP) casa(); else telaEntrar();
