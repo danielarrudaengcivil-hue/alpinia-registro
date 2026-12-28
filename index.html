@@ -119,6 +119,9 @@ window.Voz = (() => {
 <script>
 // recebimento dos envios: o mesmo Apps Script da planilha do condomínio
 const ENVIO='https://script.google.com/macros/s/AKfycbyTk1oJbqGJUTbxEC-feXSGa7JBudCPUNUS3ieNms4jZFOD6fYjUNRfT9-lld5KVr8M/exec';
+// aviso no celular da administração: só tipo e urgência, sem nome, local nem texto; se falhar, o registro já está gravado
+const AVISO='https://script.google.com/macros/s/AKfycbypjYjacg4BwhRZ1D4gCuqzOvPGTGj7NmGskjmg4qBl4HAB4TMPK4kcT4ovBysW3CCZRQ/exec';
+const avisa=d=>{try{fetch(AVISO,{method:'POST',keepalive:true,body:JSON.stringify({aviso:'novo',...d})}).catch(()=>{})}catch(e){}};
 const $=i=>document.getElementById(i),AREAS=['Guarita e portaria', 'Portões', 'Administração', 'Salão de festas', 'Piscinas', 'Playground', 'Quiosque 1', 'Quiosque 2', 'Quiosque 3', 'Quadra', 'Estacionamento', 'Vagas de visitantes', 'Lixeira', 'Vestiários e copa', 'Jardins e áreas verdes', 'Muros e cercas', 'Serviços e contratos', 'Equipe do condomínio', 'Documentação do condomínio', 'Outra área comum'];
 const OP=' (opcional com foto)';let baixa=0,tipo='irr',cls='',fotos=[],lendo=0,cod='';
 const novoCod=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);cod=Array.from(a,x=>(x%36).toString(36)).join('')};novoCod();
@@ -151,7 +154,7 @@ const local=ehBl()?v('onde')+' '+v('ap'):v('onde'),n=fotos.length;$('env').disab
 const volta=()=>{$('env').disabled=false;$('env').textContent='ENVIAR'};
 const foi=()=>{try{localStorage.setItem('alp_nome',v('nome'));}catch(e){}volta();$('res').textContent=(os?'Baixa da '+os+' · ':'')+local+' · '+n+(n===1?' foto':' fotos');$('f').classList.add('h');$('fim').classList.remove('h');$('fim').focus();scrollTo(0,0)};
 // texto simples evita a consulta prévia do navegador, que o Google não responde; o código do envio impede registro repetido se tocar de novo
-fetch(ENVIO,{method:'POST',body:JSON.stringify({cod,cls,tipo,local,desc:v('desc'),urgente:tipo==='irr'&&$('urg').checked,nome:v('nome'),os,fotos:fotos.map(s=>s.split(',')[1])})}).then(r=>r.json()).then(r=>{if(r.ok)return foi();volta();erro(String(r.erro||'').replace(/^(Error|Exception):\s*/,'')||'Não foi enviado. Toque em ENVIAR de novo.')}).catch(()=>{volta();erro('Não foi enviado. Confira a internet e toque em ENVIAR de novo.')})};
+const av={cod,cls,feito:tipo==='feito',urgente:tipo==='irr'&&$('urg').checked};fetch(ENVIO,{method:'POST',body:JSON.stringify({cod,cls,tipo,local,desc:v('desc'),urgente:tipo==='irr'&&$('urg').checked,nome:v('nome'),os,fotos:fotos.map(s=>s.split(',')[1])})}).then(r=>r.json()).then(r=>{if(r.ok){avisa(av);return foi()}volta();erro(String(r.erro||'').replace(/^(Error|Exception):\s*/,'')||'Não foi enviado. Toque em ENVIAR de novo.')}).catch(()=>{volta();erro('Não foi enviado. Confira a internet e toque em ENVIAR de novo.')})};
 // aceita OS-001/2027, 001/2027, 1-2027 ou só 1 (ano da série, que começa em 2027); devolve '' se não for um número de OS
 const lerOs=t=>{const m=/^(?:OS)?[\s-]*0*([1-9]\d{0,4})(?:\s*[\/-]\s*(20\d\d))?$/i.exec(t.trim());return m?'OS-'+m[1].padStart(3,'0')+'/'+(m[2]||Math.max(2027,new Date().getFullYear())):''};
 // link da OS (código QR ou mensagem): abre já na baixa, com número e local preenchidos

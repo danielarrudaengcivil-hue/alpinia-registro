@@ -1,5 +1,5 @@
 // usado pela página e pelo sw.js: guarda pequena no aparelho e conversa com o Google
-const SERVIDOR = 'https://script.google.com/macros/s/AKfycbyTk1oJbqGJUTbxEC-feXSGa7JBudCPUNUS3ieNms4jZFOD6fYjUNRfT9-lld5KVr8M/exec';
+const SERVIDOR = 'https://script.google.com/macros/s/AKfycbypjYjacg4BwhRZ1D4gCuqzOvPGTGj7NmGskjmg4qBl4HAB4TMPK4kcT4ovBysW3CCZRQ/exec';
 const guarda = (() => {
   const abre = () => new Promise((ok, no) => { const r = indexedDB.open('alpinia-adm', 1); r.onupgradeneeded = () => r.result.createObjectStore('g'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const faz = async (modo, f) => { const b = await abre(); try { return await new Promise((ok, no) => { const t = b.transaction('g', modo), r = f(t.objectStore('g')); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); } finally { b.close(); } };
