@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Alpínia · Encomendas</title>
+<meta name="theme-color" content="#c8141c">
+<link rel="icon" type="image/png" href="../icone-192.png">
+<link rel="apple-touch-icon" href="../icone-180.png">
+<style>
+:root{color-scheme:light dark;--bg:#f3f5fd;--card:#fff;--ink:#1b2452;--mut:#566089;--line:#dde2f4;--cp:#aab3d4;--vm:#c8141c;--vt:#b01018;--vs:#fdeaeb;--az:#2438a0;--sel:#e9edff;--vd:#1d7446;--mola:cubic-bezier(.34,1.56,.64,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1430;--card:#1a2145;--ink:#f1f3ff;--mut:#b4bce0;--line:#303a6b;--cp:#56629c;--vt:#ffb3b6;--vs:#4a1d26;--az:#bcc8ff;--sel:#2c3769;--vd:#a6e8c3}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:var(--vm);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(16px,calc(50vw - 284px)) 44px;display:flex;gap:14px;align-items:center}
+header img{width:52px;height:52px;border-radius:14px;background:#fff}header div{flex:1;min-width:0}header h1{margin:0;font-size:24px;line-height:1.15}header small{font-size:14px;color:#ffe1e2}
+header button{width:auto;min-height:44px;margin:0;padding:0 14px;background:rgba(0,0,0,.2);color:#fff;border:0;font-weight:600;font-size:15px}
+main{max-width:600px;margin:-28px auto 0;padding:0 14px calc(40px + env(safe-area-inset-bottom))}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;margin-bottom:12px}section>:last-child{margin-bottom:0}
+h2{font-size:20px;line-height:1.25;margin:0 0 10px}label,.t{display:block;font-weight:600;font-size:16px;margin:0 0 8px}p{margin:0 0 12px}.m{color:var(--mut);font-size:15px}
+input{width:100%;min-height:52px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--cp);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+button,.b{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--cp);border-radius:99px;min-height:52px;width:100%;padding:10px 18px;margin:0 0 10px;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center;text-align:center;text-decoration:none;line-height:1.25;position:relative;touch-action:manipulation;transition:transform .3s var(--mola)}
+button:active,.b:active{transform:scale(.97)}button:disabled{opacity:.55}
+.p{background:var(--vm);border-color:var(--vm);color:#fff}.w{background:#17713a;border-color:#17713a;color:#fff}
+.b input{position:absolute;width:1px;height:1px;opacity:0}:is(button,input,.b):focus-visible,.b:focus-within{outline:3px solid #8fa0ec;outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px;flex:none}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.g .c{margin:0;border:0;border-radius:26px;background:var(--card);box-shadow:0 6px 18px light-dark(rgba(36,56,160,.09),transparent);min-height:148px;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:16px;font-size:18px}
+.c i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--vs);color:var(--vt)}.c+.c i{background:light-dark(#e2f2e9,#1d4632);color:var(--vd)}.c i svg{width:31px;height:31px}.c small{display:block;font-weight:500;font-size:14px;color:var(--mut)}
+#quem{display:grid;gap:8px;margin-bottom:16px}#quem button{border-radius:18px;justify-content:flex-start;margin:0}[aria-pressed=true]{background:var(--sel)!important;border-color:var(--az)!important;color:var(--az)!important;box-shadow:inset 0 0 0 1px var(--az)}
+#senha{letter-spacing:.3em}
+.gr{display:grid;gap:8px;margin-bottom:14px}.gr button{margin:0;min-height:46px;padding:4px;border-radius:14px}.g8{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+.un{justify-content:space-between;border-radius:16px;background:var(--sel);border-color:transparent;color:var(--az);font-size:18px;font-weight:700}.un small{font-weight:600;font-size:15px;text-decoration:underline}
+.sug{border:2px dashed var(--vm);border-radius:18px;padding:12px 14px;margin-bottom:14px}.sug p{margin:0 0 8px}.sug button{margin:0}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px}.ch:empty{display:none}.ch button{width:auto;min-height:44px;padding:6px 14px;margin:0;font-size:15px;font-weight:500}
+#fig{position:relative;margin:0 0 14px;border-radius:16px;overflow:hidden;background:var(--line)}#fig img{display:block;width:100%;max-height:230px;object-fit:contain}
+.li{border-top:1px solid var(--line);padding:12px 0}.li:first-child{border:0;padding-top:0}.li b{font-size:18px}.li p{margin:0}.li .m{font-size:14px;overflow-wrap:anywhere}.li .ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.li .ac :is(button,.b){width:auto;flex:1 1 auto;min-height:44px;margin:0;padding:6px 14px;font-size:15px}
+.tag{float:right;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--sel);color:var(--az)}.tag.v{background:var(--vs);color:var(--vt)}
+.ck{display:flex;gap:12px;align-items:center;font-weight:500;border-top:1px solid var(--line);padding:10px 0;margin:0}.ck input{width:26px;height:26px;min-height:0;margin:0;flex:none;accent-color:#c8141c}.ck small{display:block;color:var(--mut);overflow-wrap:anywhere}
+canvas#ass{display:block;width:100%;height:190px;background:#fff;border:1px solid var(--cp);border-radius:16px;touch-action:none;margin-bottom:8px}
+#msg{position:sticky;bottom:12px;z-index:3;color:var(--vt);font-weight:600;text-align:center;background:var(--card);border:1px solid var(--vm);border-radius:16px;padding:12px 14px;margin:0 0 12px}#msg:empty{display:none}
+#vivo{position:fixed;inset:0;overflow:hidden;z-index:9;background:#000}#vivo video{width:100%;height:100%;object-fit:cover}#vivo i{position:absolute;left:50%;top:44%;width:min(74vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid #fff;border-radius:26px;box-shadow:0 0 0 200vmax rgba(0,0,0,.45)}#vivo p{position:absolute;left:16px;right:16px;top:calc(20px + env(safe-area-inset-top));margin:0;color:#fff;text-align:center;font-weight:600;text-shadow:0 1px 4px #000}#vivo button{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));width:180px;margin:0 0 0 -90px;background:#fff;color:#1b2452;border:0}
+.vz{text-align:center;color:var(--mut);padding:14px 0;margin:0}.fio{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--line) 0 30%,var(--vm) 50%,var(--line) 70%) 0/300% 100%;animation:f 1.4s linear infinite;margin:0 0 14px}@keyframes f{from{background-position:100%}to{background-position:-50%}}
+details summary{cursor:pointer;padding:6px 0;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><img src="../icone-192.png" alt=""><div><h1>Encomendas</h1><small id="sub">Setor administrativo</small></div><button type="button" id="topo" hidden></button></header>
+<main>
+<form id="login" hidden><section><h2>Entrar</h2><p class="t" id="qn">Toque no seu nome</p><div id="quem" role="group" aria-labelledby="qn"></div><label for="senha">Senha de 6 números</label><input type="password" id="senha" inputmode="numeric" maxlength="6" autocomplete="current-password"><button class="p" id="ent">Entrar</button><p class="m">Você entra uma vez e este celular fica liberado. Esqueceu a senha? Fale com o síndico.</p></section></form>
+
+<div id="casa" hidden>
+<div class="g"><button type="button" class="c" id="ir-rec"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9l-8 4.500l-8 -4.500v-9z"/><path d="M12 12l8 -4.500M12 12v9M12 12l-8 -4.500"/></svg></i><span>Receber<small>Fotografar a etiqueta</small></span></button><button type="button" class="c" id="ir-bx"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg></i><span>Dar baixa<small>Entregar ao morador</small></span></button></div>
+<section><h2 id="tot">Aguardando retirada</h2><label for="q" class="m">Buscar por apartamento, nome ou código</label><input type="search" id="q" autocomplete="off" placeholder="Ex.: 02B 402"><div id="lista"></div></section>
+<section><details><summary>Últimas entregas</summary><div id="feitas"></div></details></section>
+</div>
+
+<div id="rec" hidden>
+<section id="r1"><h2>Fotografe a etiqueta</h2><p class="m">Chegue perto, com o código de barras inteiro na foto. Pode estar de lado ou de cabeça para baixo.</p><label class="b p">Tirar foto<input type="file" id="rcam" accept="image/*" capture="environment"></label><label class="b">Escolher da galeria<input type="file" id="rgal" accept="image/*"></label><button type="button" id="rman">Sem etiqueta legível: digitar</button></section>
+<div id="r2" hidden>
+<section><figure id="fig"><img id="rimg" alt="Etiqueta fotografada"></figure><div class="fio" id="rl" hidden></div><p class="m" id="rst" role="status"></p><label for="cod">Código da etiqueta</label><input type="text" id="cod" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><label class="b">Fotografar de novo<input type="file" id="rcam2" accept="image/*" capture="environment"></label></section>
+<section><h2>De quem é?</h2><div class="sug" id="sug" hidden><p>A etiqueta parece dizer <b id="sut"></b>. Confira na foto.</p><button type="button" id="sus">Sim, usar este</button></div><div id="run"></div><label for="nome">Nome na etiqueta</label><input type="text" id="nome" maxlength="80" autocomplete="off"><div class="ch" id="nch"></div><label for="tel">Celular do morador (opcional)</label><input type="tel" id="tel" maxlength="20" autocomplete="off" placeholder="(92) 99999-9999"><p class="m" id="telm" style="margin-top:-6px"></p><p class="t">Tipo</p><div class="gr" style="grid-template-columns:repeat(3,1fr)" id="tipo"><button type="button" aria-pressed="true">Pacote</button><button type="button" aria-pressed="false">Caixa</button><button type="button" aria-pressed="false">Envelope</button></div></section>
+<button type="button" class="p" id="rsal">Salvar recebimento</button></div>
+</div>
+
+<section id="rfim" tabindex="-1" hidden><h2>Encomenda recebida</h2><p id="rres"></p><a class="b w" id="rwa" target="_blank" rel="noopener noreferrer">Avisar pelo WhatsApp</a><p class="m" id="rwm"></p><button type="button" class="p" id="rmais">Receber outra</button><button type="button" id="rvol">Ver lista</button></section>
+
+<div id="bx" hidden>
+<section id="b1"><h2>Qual encomenda?</h2><button type="button" class="p" id="bvivo">Ler QR do morador ou etiqueta</button><label class="b">Fotografar em vez de ler<input type="file" id="bcam" accept="image/*" capture="environment"></label><div class="fio" id="bl" hidden></div><p class="m" id="bst" role="status">Ou escolha o apartamento:</p><div id="bun"></div></section>
+<div id="b2" hidden><section><h2 id="bt"></h2><p id="bqr" hidden style="color:var(--vd);font-weight:700">QR Code conferido</p><p class="m">Marque o que está sendo entregue.</p><div id="bli"></div></section>
+<section><label for="ret">Quem está retirando?</label><input type="text" id="ret" maxlength="80" autocomplete="off" placeholder="Nome e sobrenome"><div class="ch" id="rch"></div><p class="t">Assinatura de quem retira</p><canvas id="ass" role="img" aria-label="Campo de assinatura: assine com o dedo"></canvas><button type="button" id="limpa">Limpar assinatura</button></section>
+<button type="button" class="p" id="bsal">Confirmar entrega</button></div>
+</div>
+<section id="bfim" tabindex="-1" hidden><h2>Entrega registrada</h2><p id="bres"></p><button type="button" class="p" id="bmais">Dar outra baixa</button><button type="button" id="bvol">Ver lista</button></section>
+
+<div id="vivo" role="dialog" aria-modal="true" aria-label="Leitura pela câmera" hidden><video id="vid" playsinline muted></video><i></i><p id="vst" role="status"></p><button type="button" id="vfe">Fechar</button></div>
+<section id="mud" hidden><h2>Trocar apartamento</h2><p class="m" id="mt"></p><div id="mun"></div><button type="button" class="p" id="msal">Salvar troca</button></section>
+<p id="msg" role="alert"></p>
+<p class="m" id="lgpd" style="text-align:center">Uso exclusivo do setor administrativo. A foto e a leitura da etiqueta servem só para o controle de entrega. Foto, assinatura, nomes e telefone são retirados 90 dias depois da entrega.</p>
+</main>
+<script src="leitor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
