@@ -99,7 +99,7 @@ async function etiqueta(e) {
   R.foto = reduz(im); R.outros = []; $('rimg').src = R.foto; $('fig').hidden = false; $('r1').hidden = true; $('r2').hidden = false; $('cod').value = ''; $('sug').hidden = true; $('rl').hidden = false; $('rst').textContent = 'Lendo o código…';
   try {
     await carregaLib(); const c = await Etiqueta.codigos(im); if (!meu()) return; const tem = c.cods.length > 0;
-    if (tem) { if (!$('cod').value) $('cod').value = c.cods[0]; R.outros = c.cods.slice(1); const ja = D.espera.find(x => casa1(x, c.cods)); if (ja) { $('rl').hidden = true; $('rst').textContent = ''; return diz(`Esta etiqueta já foi recebida em ${ja.em.slice(0, 16)}, para ${ja.un}.`); } }
+    if (tem) { if (!$('cod').value) $('cod').value = c.cods[0]; R.outros = c.cods.slice(1); const ja = D.espera.find(x => casa1(x, c.cods)) || D.entregues.find(x => x.st !== 'Cancelada' && casa1(x, c.cods)); if (ja) { $('rl').hidden = true; $('rst').textContent = ''; return diz(`Esta etiqueta já foi recebida em ${ja.em.slice(0, 16)}, para ${ja.un}${ja.ent ? ', e entregue em ' + ja.ent.slice(0, 16) : ''}.`); } }
     $('rst').textContent = tem ? 'Código lido. Procurando o apartamento…' : 'Código de barras não lido. Tentando pelo texto…';
     const t = await Etiqueta.texto(im, c.ang).catch(() => null); if (!meu()) return;
     if (t) { if (!$('cod').value && t.rastreio) $('cod').value = t.rastreio; if (!$('nome').value) $('nome').value = t.nome; if (t.uni && !run.val()) { $('sut').textContent = t.uni; $('sus').onclick = () => run.poe(t.uni); $('sug').hidden = false; } }
