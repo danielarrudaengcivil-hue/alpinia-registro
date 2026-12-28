@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alpínia · Registro de campo</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef1fb;color:#151a33;font:17px/1.45 system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:#1b2a78;border-bottom:5px solid #ffd91a;color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center}
+header img{width:64px;height:54px;object-fit:contain;background:#fff;border-radius:8px;padding:2px}
+header small{display:block;color:#ffe04a;font-weight:700;font-size:13px}header h1{font-size:21px;line-height:1.15;margin:0}
+main{max-width:600px;margin:0 auto;padding:16px 12px 40px}
+section{background:#fff;border:1px solid #dce0ee;border-radius:14px;padding:16px;margin-bottom:14px}
+label,.t{display:block;font-weight:700;color:#1b2a78;margin:0 0 6px}label+*{margin-bottom:12px}section>:last-child{margin-bottom:0}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:52px;font:inherit;color:inherit;background:#fff;border:1.5px solid #8f9ac4;border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}select:disabled{opacity:.55}
+.d{display:grid;grid-template-columns:1fr 1fr;gap:12px}.d>*{min-width:0}
+button,.b{font:inherit;font-weight:700;min-height:64px;border-radius:12px;border:2px solid #8f9ac4;background:#fff;color:#1b2a78;padding:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:0!important}
+[aria-pressed=true]{background:#ffd91a;border-color:#ffd91a}.cam{background:#1b2a78;border-color:#1b2a78;color:#fff}
+.b small,button small{font-weight:400;font-size:14px;line-height:1.25}.b input{position:absolute;width:1px;height:1px;opacity:0}
+:is(button,input,select,textarea):focus-visible,.b:focus-within{outline:3px solid #f0a800;outline-offset:2px}
+.ck{display:flex;align-items:center;gap:12px;margin-top:12px;min-height:44px}.ck input{width:28px;height:28px;margin:0;flex:none}
+.p{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}.p div{position:relative}.p img{width:100%;height:92px;object-fit:cover;border-radius:8px;display:block}
+.p button{position:absolute;top:0;right:0;min-height:44px;width:44px;padding:0;background:#c8141c;border-color:#c8141c;color:#fff;border-radius:8px}
+#env{width:100%;background:#1b2a78;border-color:#1b2a78;color:#fff;font-size:20px;min-height:68px}#env:disabled{opacity:.6}
+#mic{flex-direction:row;gap:10px;width:100%;min-height:56px}#mic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#mic[aria-pressed=true]{background:#c8141c;border-color:#c8141c;color:#fff}.p2 .m{margin:0}
+.m{font-size:14px;color:#565d7a;margin:10px 0 0}#msg{font-weight:700;color:#b01018;text-align:center;margin:12px 0}.h{display:none!important}
+#fim{text-align:center;padding:36px 16px}#fim h2{color:#1d6b40;margin:0 0 8px}#fim button{width:100%;margin-top:18px!important}
+</style>
+</head>
+<body>
+<header><img src="data:image/webp;base64,UklGRqQFAABXRUJQVlA4IJgFAACQHQCdASpwAGAAPzWAuFOvKCWisxmaWeAmiWwA0QCKUoC6PF3GfWht07uY3oSfidIopFNni534yz30/mlpoWmVn/xDUMtx9KMKxWtQmRCYcx5jMuk20QyEy+InjTY+gtUUkhOT9Gq4U4W4OpP/oNmmNy9XRhC5Fmv/EOvacJGSYVB5DrnZDA1/dx3DvpmDsbKehfPjO2g3JOAs0FKT3lrp7yfyXZLRhQk3nSW8AT2RPatGZnG//KD0lzNAfhEhki0x+2TySkN4GbElXziB/fwlWAFCzV/fx42wvNwrZfebO6dxl2BYoGUBb7am+kuBWIycbnMHQAD+9xwOCFOtfoNvvQQMiTBhPbJIc8lXXx/KW8pHK1TLAxERnbIUk6fRSPLf8HK5u6Wxt3ZnIQzuG6JlOwnTHq36Mg/AcWZzlY8lvgDEGWEQfWnJw2Aw7SB8ObhAgnNb4BCsEZbI4AONgz8FrprjLb3Y+69gkmCotDGOIetCXMc4WxIjwof4QvQ0GCLhvZ1C5oXl+KRKCfWHanroN9+tCmIAYfQQzscS9JMkin6kS3gIrat5TParqvXUSr3gZEbNtWZ7lRWpA1UoAXX/LrijUdgI6pdSxyFfBJrqVe3lbxRrcP0CwVWwH8GSgbXMUtxewIttTq4LZhYJFZ2GpnTb9jwdmr6B4nsVmZb1iYJKx0joA3L7LqQmAW6WflkAE/vHtB4OqhvF5gYJvS3qv+sr9vs+M4zCZ3R0J0qr5Fc7SDtsyHySOoH2kfipau/2RTsDN5KSoW/0r6e0/iQbvhpl4PF65+XbIMFAurO96/m3N2Nthfq1+Duy50mQ+uAFXnHmkV0k818z7R/Ciy0btguOn0AImiRGPuZzbaxgzMnyrvoNvVmCk4CcCA6QVJKRDZWVdzVMIh3gZVhWCvd6GehJMXhbGX1mfN31OUTVqY+URClM27GtnXCLyTJMFBiYUNYkQdxQ9olws1zi9waOAAlHJqv0hI0zOd0f8IEPws33Bn7L1ePzYgk5RDrC/yF3bZ5FWHUVFhMkcIZEmywhg6Rn+f9UR+SIFWYt1QypRrsxLUUY6Mm5bqWgXpKaMeQSatdhQ5ME9miOK+a8Pfm1655xAjm6gv6nxdp61vGD8RaQh2t8+miY7k3T9OwuhyZ+QuhznSw5pTFOIEQairJaaJslxNH4MTXwVgJRaOgbFcxs3DZ2n5dGREpXN4nDDdIfCYg3+FDFXAn8BuAs7Ey3UI/hGleGotJMnUEN1bPa7QwyJRFNNR4u8Yslwn2QVgPgJ3c3Lr4FS79V1MdFOWfzQjHvAU8wHxAYAOYN3oeGQN0sUgOaqkteHXluJKSi/bjxKl6z54PAaGSuyjiU3HQr10AntJNyna//WKpiRNVnr1RXxZsn2xlUyI0PAIgI9NVlcXIVMkkf7KZeMGMtfCszamRULMY+p6R5yPWuN54YtpObZVWAmUUphvqWTauUvvLjkVkmJ8teYxwsFn4+d5jn2mI8xOfGbvXzU6Wi0u85EA0+6Ip0TE6K7fw3oItiBeA2PYPI6lE1bHlSSENdWkkR033/oq0/KKgrQ/uWZ+/XWhQBABmf7LdPyCfzKaUQ0z63oaxopW12ho5zjLG+nZeu/TTPSMG55JmKb2HCBzwASDyvr/EIFJ3Jaxy7GXs8/WUvqGfMBdnjLxCtg80U9axHKsu3/4jOWi6MMVRDZv/Iwut6xcO0jHsRbFAIcSoSkqDxNl/kG9ny3BR6P8XsulqhsA75pCUOrj4UWVl+659VNR46QFbB8lIjlQXSfWqol+JqJfxjz9Yr/+HLuKw2YgliH+WUWAh04v48y0+/L8768K9hGIfsBBO7xEyWrTyKKn8xLoku/oi2FaPRe4FP68xEJDG7ibqPXl283sJp2O5ECuwjWJ5pdCAA" alt=""><h1><small>Jardim Paradiso Alpínia</small>Registro de campo</h1></header>
+<main>
+<div id="f">
+<section><label for="nome">Seu nome</label><input type="text" id="nome" maxlength="80" autocomplete="name"></section>
+<section id="bx" class="h"><span class="t" id="bt" style="font-size:20px"></span><p style="margin:0">Tire a foto do serviço pronto, escreva o que foi feito e envie. A administração faz a vistoria final.</p></section>
+<section id="sc"><span class="t">Classificação</span><div class="d"><button type="button" id="cn" aria-pressed="false">Notificação<small>descumprimento do regimento</small></button><button type="button" id="cm" aria-pressed="false">Manutenção<small>conserto ou serviço</small></button></div></section>
+<section id="sr"><span class="t">O que você vai registrar?</span><div class="d"><button type="button" id="t1" aria-pressed="true">Achei uma irregularidade</button><button type="button" id="t2" aria-pressed="false">Terminei um serviço</button></div></section>
+<section id="so" class="h"><label for="os">Número da OS</label><input type="text" id="os" maxlength="14" autocomplete="off" placeholder="Ex.: OS-001/2027"><p class="m">Está no alto da ordem de serviço. Sem número, deixe em branco.</p></section>
+<section id="sl"><label for="onde">Bloco e entrada, ou área comum</label><select id="onde"></select><label for="ap">Apartamento</label><select id="ap" disabled></select></section>
+<section><span class="t">Fotos</span><div class="d"><label class="b cam">Tirar foto<input type="file" id="cam" accept="image/*" capture="environment"></label><label class="b">Galeria<small>fotos já tiradas</small><input type="file" id="gal" accept="image/*" multiple></label></div><div class="p" id="p"></div><p class="m" id="qt">Até 10 fotos por envio.</p></section>
+<section><label for="desc" id="ld">O que está irregular? (opcional com foto)</label><div class="p2"><button type="button" id="mic" class="h" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Falar em vez de digitar</span></button><p class="m" id="dica">Para falar em vez de digitar, toque no campo e use o microfone do teclado.</p></div><textarea id="desc" maxlength="1500" placeholder="Ex.: lâmpada queimada no hall do 2º andar"></textarea><label class="ck" id="lu"><input type="checkbox" id="urg">É urgente ou oferece risco</label></section>
+<p id="msg" role="alert"></p>
+<button type="button" id="env">ENVIAR</button>
+<p class="m" style="text-align:center">Não precisa de conta nem de senha. Seu nome e suas fotos vão só para a administração do condomínio, para tratar este registro. As fotos podem ser analisadas por inteligência artificial para classificar o registro. Se você usar o botão Falar, o serviço de voz do seu navegador transforma a fala em texto; nenhum áudio é guardado aqui. Evite fotografar pessoas.</p>
+</div>
+<section id="fim" class="h" tabindex="-1"><h2>Registro enviado</h2><p id="res"></p><p class="m">A administração vai conferir.</p><button type="button" id="novo">Fazer outro registro</button></section>
+</main>
+<script>
+/* Fala em texto pelo reconhecimento de voz do próprio navegador, em português.
+   A página do celular (Pagina.html) leva uma cópia deste arquivo: mude aqui e lá. */
+window.Voz = (() => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, ios = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+  const junta = (a, b) => { a = a.trim(); b = b.trim(); return a && b ? a + " " + b : a || b; }, GRAVE = /not-allowed|audio-capture|network|language/;
+  let r = null, on = false, acaba = null;
+  return { tem: !!SR, junta, ativo: () => on,
+    // texto(definitivo, provisório) recebe sempre a fala inteira desta gravação; fim(erro) avisa que parou
+    start(texto, fim) {
+      let tot = "", ses = "", par = "", vazias = 0, erro = ""; on = true;
+      const liga = () => {
+        r = new SR(); r.lang = "pt-BR"; r.interimResults = true; r.continuous = ios; // no Android o modo contínuo repete frases: lá, cada frase é uma escuta
+        r.onresult = e => { ses = par = ""; for (let i = 0; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) ses = junta(ses, x[0].transcript); else par = junta(par, x[0].transcript); } texto(junta(tot, ses), par); };
+        r.onerror = e => { if (GRAVE.test(e.error)) erro = e.error; };
+        r.onend = () => { const s = junta(ses, par); tot = junta(tot, s); vazias = s ? 0 : vazias + 1; ses = par = ""; texto(tot, "");
+          if (on && !erro && vazias < 2) try { liga(); return; } catch { }
+          on = false; r = null; fim(erro || (tot ? "" : "nada")); if (acaba) { acaba(); acaba = null; } };
+        r.start();
+      };
+      try { liga(); } catch { on = false; r = null; fim("not-allowed"); }
+    },
+    stop() { if (!r) return Promise.resolve(); on = false; const p = new Promise(ok => { acaba = ok; setTimeout(ok, 2500); }); try { r.stop(); } catch { } return p; } };
+})();
+</script>
+<script>
+// recebimento dos envios: o mesmo Apps Script da planilha do condomínio
+const ENVIO='https://script.google.com/macros/s/AKfycbyTk1oJbqGJUTbxEC-feXSGa7JBudCPUNUS3ieNms4jZFOD6fYjUNRfT9-lld5KVr8M/exec';
+const $=i=>document.getElementById(i),AREAS=['Guarita e portaria', 'Portões', 'Administração', 'Salão de festas', 'Piscinas', 'Playground', 'Quiosque 1', 'Quiosque 2', 'Quiosque 3', 'Quadra', 'Estacionamento', 'Vagas de visitantes', 'Lixeira', 'Vestiários e copa', 'Jardins e áreas verdes', 'Muros e cercas', 'Serviços e contratos', 'Equipe do condomínio', 'Documentação do condomínio', 'Outra área comum'];
+const OP=' (opcional com foto)';let baixa=0,tipo='irr',cls='',fotos=[],lendo=0,cod='';
+const novoCod=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);cod=Array.from(a,x=>(x%36).toString(36)).join('')};novoCod();
+const op=(s,v,t)=>s.add(new Option(t===undefined?v:t,v));
+op($('onde'),'','Escolha');
+const g=(n,l)=>{const o=document.createElement('optgroup');o.label=n;l.forEach(v=>o.append(new Option(v,v)));$('onde').append(o)};
+const bl=[];for(let i=1;i<17;i++)for(const e of 'AB')bl.push('BL'+String(i).padStart(2,'0')+e);
+g('Blocos',bl);g('Áreas comuns',AREAS);
+op($('ap'),'','Escolha primeiro o bloco');for(let a=1;a<5;a++)for(let i=1;i<5;i++)op($('ap'),'AP'+a+'0'+i);op($('ap'),'Escada e hall');op($('ap'),'Fachada e telhado');
+const ehBl=()=>/^BL/.test($('onde').value);
+$('onde').onchange=()=>{const b=ehBl();$('ap').disabled=!b;if(!b)$('ap').value='';$('ap').options[0].text=b?'Escolha o apartamento':$('onde').value?'Não se aplica à área comum':'Escolha primeiro o bloco'};
+try{$('nome').value=localStorage.getItem('alp_nome')||'';}catch(e){}
+function setTipo(t){tipo=t;$('t1').setAttribute('aria-pressed',t==='irr');$('t2').setAttribute('aria-pressed',t==='feito');$('ld').textContent=(t==='irr'?'O que está irregular?':'O que foi feito?')+OP;$('desc').placeholder=t==='irr'?'Ex.: lâmpada queimada no hall do 2º andar':'Ex.: troquei a lâmpada do hall do 2º andar';$('lu').classList.toggle('h',t!=='irr');$('so').classList.toggle('h',t!=='feito'||!!baixa)}
+$('t1').onclick=()=>setTipo('irr');$('t2').onclick=()=>setTipo('feito');
+function setCls(c){cls=c;$('cn').setAttribute('aria-pressed',c==='not');$('cm').setAttribute('aria-pressed',c==='man');$('sr').classList.toggle('h',c==='not');setTipo(c==='not'?'irr':tipo);if(c==='not'){$('ld').textContent='O que aconteceu?'+OP;$('desc').placeholder='Ex.: som alto no apartamento depois das 22h'}$('msg').textContent=''}
+$('cn').onclick=()=>setCls('not');$('cm').onclick=()=>setCls('man');
+const reduz=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u});
+function pinta(){$('p').replaceChildren(...fotos.map((s,n)=>{const d=document.createElement('div'),i=new Image(),b=document.createElement('button');i.src=s;i.alt='Foto '+(n+1);b.type='button';b.textContent='×';b.setAttribute('aria-label','Tirar a foto '+(n+1));b.onclick=()=>{fotos.splice(n,1);pinta()};d.append(i,b);return d}));$('qt').textContent=lendo?'Preparando fotos…':fotos.length?fotos.length+' de 10 fotos':'Até 10 fotos por envio.'}
+async function pega(e){const l=Array.from(e.target.files);e.target.value='';$('msg').textContent='';for(const f of l){if(fotos.length>=10){$('msg').textContent='São no máximo 10 fotos por envio.';break}lendo++;pinta();try{fotos.push(await reduz(f))}catch(x){$('msg').textContent='Não consegui ler uma das fotos.'}lendo--;pinta()}}
+$('cam').onchange=pega;$('gal').onchange=pega;
+const erro=(m,i)=>{$('msg').textContent=m;if(i)$(i).focus()};
+// falar em vez de digitar: se o navegador ou o Google não liberarem o microfone, fica a dica do teclado
+let vb='';const semMic=m=>{$('mic').classList.add('h');$('dica').classList.remove('h');$('dica').textContent=m};
+if(window.Voz.tem){$('mic').classList.remove('h');$('dica').classList.add('h')}
+const pMic=o=>{$('mic').setAttribute('aria-pressed',o);$('mic').querySelector('span').textContent=o?'Ouvindo… toque para parar':'Falar em vez de digitar'};
+$('mic').onclick=()=>{if(window.Voz.ativo())return window.Voz.stop();$('msg').textContent='';vb=$('desc').value;pMic(true);window.Voz.start((d,p)=>{$('desc').value=window.Voz.junta(vb,window.Voz.junta(d,p)).slice(0,1500);$('desc').scrollTop=$('desc').scrollHeight},e=>{pMic(false);if(/not-allowed|audio-capture|language/.test(e))semMic('O microfone não está liberado nesta página. Toque no campo e use o microfone do teclado.');else if(e==='nada')$('msg').textContent='Não ouvi nada. Tente de novo ou digite.';else if(e)$('msg').textContent='A transcrição falhou. Tente de novo ou digite.'})};
+$('desc').oninput=()=>{if(window.Voz.ativo()){const t=$('desc').value;window.Voz.stop().then(()=>{$('desc').value=t})}};
+$('env').onclick=()=>{if(window.Voz.ativo()){window.Voz.stop().then(()=>$('env').onclick());return}const v=i=>$(i).value.trim();if(!v('nome'))return erro('Informe seu nome.','nome');if(!cls)return erro('Escolha Notificação ou Manutenção.','cn');if(!v('onde'))return erro('Escolha o bloco ou a área comum.','onde');if(ehBl()&&!v('ap'))return erro('Escolha o apartamento ou o local do bloco.','ap');if(lendo)return erro('Espere as fotos ficarem prontas.');const os=tipo==='feito'?lerOs(v('os')):'';if(tipo==='feito'&&v('os')&&!os)return erro('Confira o número da OS. Exemplo: OS-001/2027.',baixa?0:'os');if(tipo==='feito'&&!fotos.length)return erro('Tire a foto do serviço pronto.');if(!fotos.length&&v('desc').length<3)return erro('Tire uma foto ou escreva o que você viu.','desc');
+const local=ehBl()?v('onde')+' '+v('ap'):v('onde'),n=fotos.length;$('env').disabled=true;$('env').textContent='ENVIANDO…';$('msg').textContent='';
+const volta=()=>{$('env').disabled=false;$('env').textContent='ENVIAR'};
+const foi=()=>{try{localStorage.setItem('alp_nome',v('nome'));}catch(e){}volta();$('res').textContent=(os?'Baixa da '+os+' · ':'')+local+' · '+n+(n===1?' foto':' fotos');$('f').classList.add('h');$('fim').classList.remove('h');$('fim').focus();scrollTo(0,0)};
+// texto simples evita a consulta prévia do navegador, que o Google não responde; o código do envio impede registro repetido se tocar de novo
+fetch(ENVIO,{method:'POST',body:JSON.stringify({cod,cls,tipo,local,desc:v('desc'),urgente:tipo==='irr'&&$('urg').checked,nome:v('nome'),os,fotos:fotos.map(s=>s.split(',')[1])})}).then(r=>r.json()).then(r=>{if(r.ok)return foi();volta();erro(String(r.erro||'').replace(/^(Error|Exception):\s*/,'')||'Não foi enviado. Toque em ENVIAR de novo.')}).catch(()=>{volta();erro('Não foi enviado. Confira a internet e toque em ENVIAR de novo.')})};
+// aceita OS-001/2027, 001/2027, 1-2027 ou só 1 (ano da série, que começa em 2027); devolve '' se não for um número de OS
+const lerOs=t=>{const m=/^(?:OS)?[\s-]*0*([1-9]\d{0,4})(?:\s*[\/-]\s*(20\d\d))?$/i.exec(t.trim());return m?'OS-'+m[1].padStart(3,'0')+'/'+(m[2]||Math.max(2027,new Date().getFullYear())):''};
+// link da OS (código QR ou mensagem): abre já na baixa, com número e local preenchidos
+function abreOs(p){const o=lerOs(String(p.os||'')),m=/^(?:(\d\d[AB])-(\w{3})|AC-(\w+))$/.exec(p.l||''),AC={GUAR:0,PORT:1,ADM:2,SALAO:3,PISC:4,PLAY:5,QUIO1:6,QUIO2:7,QUIO3:8,QUAD:9,ESTAC:10,VISIT:11,LIXO:12,VEST:13,JARD:14,MURO:15,SERV:16,FUNC:17,DOCS:18,OUTRA:19};if(!o)return;
+setCls('man');setTipo('feito');$('os').value=o;if(m){$('onde').value=m[3]?AREAS[AC[m[3]]]||'':'BL'+m[1];$('onde').onchange();if(m[1])$('ap').value={ESC:'Escada e hall',FAC:'Fachada e telhado'}[m[2]]||'AP'+m[2]}
+const ok=$('onde').value&&(!ehBl()||$('ap').value);baixa=1;$('bt').textContent='Baixa da '+o+(ok?' · '+$('onde').value+(ehBl()?' '+$('ap').value:''):'');for(const i of['sc','sr','so'])$(i).classList.add('h');$('sl').classList.toggle('h',!!ok);$('bx').classList.remove('h');$('novo').classList.add('h')}
+abreOs(Object.fromEntries(new URLSearchParams(location.search)));
+$('novo').onclick=()=>{novoCod();fotos=[];pinta();$('desc').value='';$('os').value='';$('urg').checked=false;$('fim').classList.add('h');$('f').classList.remove('h');scrollTo(0,0)};
+</script>
+</body>
+</html>
