@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Alpínia Administração</title>
+<meta name="theme-color" content="#2438a0">
+<meta name="apple-mobile-web-app-title" content="Alpínia Adm">
+<link rel="icon" type="image/png" href="../icone-192.png">
+<link rel="apple-touch-icon" href="../icone-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--card:#fff;--ink:#171a2b;--mut:#5b5f70;--line:#dde2f4;--az:#2438a0;--sel:#e9edff;--erro:#b01018}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1430;--card:#1a2145;--ink:#eceef8;--mut:#a9afc8;--line:#303a6b;--az:#b9c5ff;--sel:#2c3769;--erro:#ff9a94}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:#2438a0;color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(18px,calc(50vw - 262px)) 46px;display:flex;gap:14px;align-items:center}
+header img{width:56px;height:56px;border-radius:14px;background:#fff}
+header small{display:block;color:#d3daf5;font-size:14px}h1{font-size:23px;line-height:1.15;margin:0}
+main{max-width:560px;margin:-28px auto 0;padding:0 14px calc(32px + env(safe-area-inset-bottom))}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-bottom:12px}
+h2{font-size:20px;line-height:1.25;margin:0 0 8px}p{margin:0 0 14px}section>:last-child{margin-bottom:0}.m{color:var(--mut);font-size:15px}
+ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:n}ol li{counter-increment:n;display:flex;gap:12px;padding:10px 0;align-items:flex-start}ol li::before{content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;background:var(--sel);color:var(--az);font-weight:700;display:grid;place-items:center}
+input{width:100%;min-height:60px;font:600 28px/1 ui-monospace,Menlo,monospace;letter-spacing:.25em;text-align:center;color:inherit;background:var(--card);border:1px solid var(--mut);border-radius:16px;margin-bottom:12px}
+button,.b{font:inherit;font-weight:700;min-height:54px;width:100%;border-radius:99px;border:0;background:#ffd91a;color:#18235f;padding:12px 18px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;margin-bottom:10px}
+button:active,.b:active{opacity:.75}button:disabled{opacity:.6}.s{background:var(--sel);color:var(--az);font-weight:600}
+:is(button,input,.b):focus-visible{outline:3px solid #8fa0ec;outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}ul li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}ul li:first-child{border:0}
+ul i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--line)}ul .n i{background:#2438a0}ul .u i{background:#c8141c}ul .n b{font-weight:700}ul b{font-weight:500;display:block}ul small{color:var(--mut);font-size:14px}
+#msg{color:var(--erro);font-weight:600;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 18px;margin:0 0 12px}#msg:empty{display:none}#msg.ok{color:var(--az)}
+</style>
+</head>
+<body>
+<header><img src="../icone-192.png" alt=""><div><small>Jardim Paradiso Alpínia</small><h1>Administração</h1></div></header>
+<main>
+<section id="inst" hidden></section>
+<section id="cod" hidden><h2>Digite o código</h2><p class="m">São 6 números. Só precisa uma vez neste aparelho.</p><form id="fc"><input id="c" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="Código de 6 números"><button>Entrar</button></form></section>
+<section id="lig" hidden><h2>Ligue os avisos</h2><p class="m">Toque no botão e depois em <b>Permitir</b>. O celular passa a tocar quando a equipe registrar algo.</p><button id="bl">Ligar avisos</button></section>
+<section id="neg" hidden><h2>Os avisos estão bloqueados</h2><p>Abra os Ajustes do celular, toque em Notificações, escolha <b>Alpínia Adm</b> (ou o navegador) e permita. Depois volte aqui.</p></section>
+<p id="msg" role="status"></p>
+<section id="lista" hidden><h2>Últimos registros da equipe</h2><ul id="l"></ul><p id="vz" class="m">Nenhum registro ainda.</p></section>
+<a class="b" id="ges" href="https://claude.ai/artifact/1LmSqjpFjLYJc5VhuGVvG2" target="_blank" rel="noopener" hidden>Abrir o app de gestão</a>
+<section id="aj" hidden><p class="m">Avisos ligados neste celular.</p><button class="s" id="bt">Enviar um aviso de teste</button><button class="s" id="bd">Desligar os avisos</button></section>
+</main>
+<script src="base.js"></script>
+<script>
+const $ = i => document.getElementById(i), ua = navigator.userAgent;
+const ios = /iP(hone|ad|od)/.test(ua) || /Mac/.test(ua) && navigator.maxTouchPoints > 1;
+const app = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+let reg, chave, instalar;
+const diz = (t, ok) => { $('msg').textContent = t || ''; $('msg').className = ok ? 'ok' : ''; };
+const mostra = (...ids) => ['inst', 'cod', 'lig', 'neg', 'lista', 'ges', 'aj'].forEach(i => $(i).hidden = !ids.includes(i));
+const ocupa = async (b, t, f) => { const a = b.textContent; b.disabled = true; b.textContent = t; diz(); try { await f(); } catch (x) { diz(x.message); } finally { b.disabled = false; b.textContent = a; } };
+const quando = h => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Manaus', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(h);
+
+function passos(l) {
+  $('inst').innerHTML = '<h2>Coloque este app na tela do celular</h2><ol></ol>';
+  l.forEach(t => { const i = document.createElement('li'), s = document.createElement('span'); s.innerHTML = t; i.append(s); $('inst').querySelector('ol').append(i); });
+}
+
+async function atualiza() {
+  const r = await pede({ aviso: 'resumo', chave }), visto = await guarda.le('visto') || 0;
+  $('l').replaceChildren(...r.eventos.slice(-15).reverse().map(e => {
+    const li = document.createElement('li'), i = document.createElement('i'), d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small');
+    li.className = (e.n > visto ? 'n ' : '') + (e.u ? 'u' : ''); b.textContent = nomeia(e); s.textContent = quando(e.h) + (e.n > visto ? ' · novo' : ''); d.append(b, s); li.append(i, d); return li;
+  }));
+  $('vz').hidden = r.eventos.length > 0;
+  if (document.visibilityState !== 'visible') return;
+  await guarda.poe('visto', r.seq); await guarda.poe('conta', 0);
+  if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
+  for (const n of await reg.getNotifications()) n.close();
+}
+
+async function tela() {
+  chave = await guarda.le('chave');
+  if (ios && !app()) { passos(['Toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se não aparecer, toque antes nos três pontinhos.', 'Escolha <b>Adicionar à Tela de Início</b> e confirme em <b>Adicionar</b>.', 'Feche o navegador e abra o ícone <b>Alpínia Adm</b> que apareceu na tela.']); return mostra('inst'); }
+  if (!('PushManager' in window) || !('Notification' in window)) { mostra(); return diz(ios ? 'Este iPhone precisa ser atualizado para receber os avisos (iOS 16.4 ou mais novo).' : 'Este navegador não recebe avisos. Abra pelo Chrome.'); }
+  if (!ios && !app() && /Android/.test(ua)) {
+    passos(instalar ? ['Toque em <b>Instalar</b> aqui embaixo e confirme.', 'Abra o ícone <b>Alpínia Adm</b> que apareceu na tela.'] : ['Toque nos <b>três pontinhos</b> do Chrome, no alto da tela.', 'Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.', 'Abra o ícone <b>Alpínia Adm</b> que apareceu na tela.']);
+    if (instalar) { const b = document.createElement('button'); b.textContent = 'Instalar'; b.onclick = () => { instalar.prompt(); }; $('inst').append(b); }
+    return mostra('inst');
+  }
+  if (!chave) return mostra('cod');
+  if (Notification.permission === 'denied') return mostra('neg', 'ges');
+  const s = await reg.pushManager.getSubscription();
+  if (!s || Notification.permission !== 'granted') return mostra('lig');
+  mostra('lista', 'ges', 'aj');
+  // reenvia o endereço a cada abertura: se ele mudou, a lista no Google se corrige sozinha
+  await Promise.all([atualiza(), pede({ aviso: 'ligar', chave, endereco: s.endpoint })]);
+}
+const abre = () => tela().catch(async x => { if (/código/.test(x.message)) { await guarda.tira('chave'); mostra('cod'); } diz(x.message); });
+
+$('fc').onsubmit = e => { e.preventDefault(); const codigo = $('c').value.replace(/\D/g, ''); if (codigo.length !== 6) return diz('O código tem 6 números.');
+  ocupa(e.submitter || $('fc').querySelector('button'), 'Conferindo…', async () => { const r = await pede({ aviso: 'entrar', codigo }); await guarda.poe('pub', r.pub); await guarda.poe('visto', r.seq); await guarda.poe('chave', r.chave); await tela(); }); };
+$('bl').onclick = () => { const p = Notification.requestPermission(); // tem de ser a primeira coisa do toque, por exigência do iPhone
+  ocupa($('bl'), 'Ligando…', async () => { if (await p !== 'granted') return tela();
+    const s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: await guarda.le('pub') }); await pede({ aviso: 'ligar', chave, endereco: s.endpoint }); await tela(); diz('Avisos ligados.', true); }); };
+$('bt').onclick = () => ocupa($('bt'), 'Bloqueie a tela agora…', async () => { const s = await reg.pushManager.getSubscription(); await pede({ aviso: 'testar', chave, endereco: s.endpoint }, 60000); diz('Aviso de teste enviado.', true); });
+$('bd').onclick = () => ocupa($('bd'), 'Desligando…', async () => { const s = await reg.pushManager.getSubscription(); await pede({ aviso: 'desligar', chave, endereco: s.endpoint }); await s.unsubscribe(); await tela(); diz('Avisos desligados neste celular.', true); });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; if (reg) abre(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && reg) abre(); });
+(async () => {
+  if (!('serviceWorker' in navigator)) return diz('Este navegador não recebe avisos.');
+  navigator.serviceWorker.onmessage = () => { if (!$('lista').hidden) atualiza().catch(() => {}); };
+  await navigator.serviceWorker.register('sw.js'); reg = await navigator.serviceWorker.ready; await abre();
+})().catch(x => diz(x.message));
+</script>
+</body>
+</html>
