@@ -1,6 +1,12 @@
 importScripts('base.js');
-self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+let troca = false; // só recarrega quem já estava com uma versão anterior, nunca a primeira instalação
+self.addEventListener('install', () => { troca = !!self.registration.active; self.skipWaiting(); });
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  await self.clients.claim();
+  if (troca) for (const c of await self.clients.matchAll({ type: 'window' })) if (c.url.startsWith(self.registration.scope)) c.navigate(c.url).catch(() => {});
+})()));
+// a página é sempre conferida no servidor: sem isso o iPhone pode abrir a versão guardada
+self.addEventListener('fetch', e => { if (e.request.mode === 'navigate') e.respondWith(fetch(e.request.url, { cache: 'no-cache' }).catch(() => fetch(e.request))); });
 
 // o aviso chega vazio; o tipo e a contagem vêm do Google. Sem resposta em 5 segundos, mostra o aviso assim mesmo:
 // o iPhone cancela a permissão de quem recebe um aviso e não mostra nada

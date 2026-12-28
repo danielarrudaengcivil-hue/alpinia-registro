@@ -182,7 +182,14 @@ window.Encomendas = {
 $('efe').onclick = () => Encomendas.fecha();
 $('vt').onclick = () => { vista = 'capa'; diz(); pronto(); };
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; if (reg) abre(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && reg) abre(); });
+// o iPhone mantém o app aberto por dias: ao voltar para a tela inicial, troca a versão antiga pela nova
+async function nova() {
+  if ($('capa').hidden || !$('enc').hidden) return;
+  const r = await fetch('./', { method: 'HEAD', cache: 'no-cache' }), h = r.ok && r.headers.get('last-modified');
+  if (!h || new Date(h) - new Date(document.lastModified) < 2000 || sessionStorage.getItem('nova') === h) return;
+  sessionStorage.setItem('nova', h); if (!$('capa').hidden && $('enc').hidden) location.reload();
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && reg) { abre(); nova().catch(() => {}); } });
 (async () => {
   if (ios && !app()) return tela(); // só orienta a instalar: navegador dentro de outro app nem tem o que o aviso exige
   if (!('serviceWorker' in navigator)) return diz('Este navegador não recebe avisos.');
