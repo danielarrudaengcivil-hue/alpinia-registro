@@ -73,8 +73,8 @@ async function atualiza() {
 }
 
 async function tela() {
+  if (ios && !app()) { passos(['Esta página precisa estar aberta no <b>Safari</b>. Se abriu dentro de outro app, toque no ícone da bússola ou copie o endereço para o Safari.', 'Toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se não aparecer, toque antes nos três pontinhos.', 'Escolha <b>Adicionar à Tela de Início</b>. Se houver a opção <b>Abrir como App da Web</b>, deixe ligada. Toque em <b>Adicionar</b>.', 'Saia do Safari e abra o ícone <b>Alpínia Adm</b>. <b>É lá que aparece o campo do código.</b>']); return mostra('inst'); }
   chave = await guarda.le('chave');
-  if (ios && !app()) { passos(['Toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se não aparecer, toque antes nos três pontinhos.', 'Escolha <b>Adicionar à Tela de Início</b> e confirme em <b>Adicionar</b>.', 'Feche o navegador e abra o ícone <b>Alpínia Adm</b> que apareceu na tela.']); return mostra('inst'); }
   if (!('PushManager' in window) || !('Notification' in window)) { mostra(); return diz(ios ? 'Este iPhone precisa ser atualizado para receber os avisos (iOS 16.4 ou mais novo).' : 'Este navegador não recebe avisos. Abra pelo Chrome.'); }
   if (!ios && !app() && /Android/.test(ua)) {
     passos(instalar ? ['Toque em <b>Instalar</b> aqui embaixo e confirme.', 'Abra o ícone <b>Alpínia Adm</b> que apareceu na tela.'] : ['Toque nos <b>três pontinhos</b> do Chrome, no alto da tela.', 'Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.', 'Abra o ícone <b>Alpínia Adm</b> que apareceu na tela.']);
@@ -101,6 +101,7 @@ $('bd').onclick = () => ocupa($('bd'), 'Desligando…', async () => { const s = 
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); instalar = e; if (reg) abre(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && reg) abre(); });
 (async () => {
+  if (ios && !app()) return tela(); // só orienta a instalar: navegador dentro de outro app nem tem o que o aviso exige
   if (!('serviceWorker' in navigator)) return diz('Este navegador não recebe avisos.');
   navigator.serviceWorker.onmessage = () => { if (!$('lista').hidden) atualiza().catch(() => {}); };
   await navigator.serviceWorker.register('sw.js'); reg = await navigator.serviceWorker.ready; await abre();
