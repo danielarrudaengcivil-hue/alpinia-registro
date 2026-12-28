@@ -129,7 +129,7 @@ async function atualiza() {
   const r = await pede({ aviso: 'resumo', chave }), visto = await guarda.le('lido') ?? await guarda.le('visto') ?? 0, evs = r.eventos.filter(e => e.h < TESTE[0] || e.h > TESTE[1]), novos = evs.filter(e => e.n > visto).length;
   $('l').replaceChildren(...evs.slice(-15).reverse().map(e => {
     const li = document.createElement('li'), i = document.createElement('i'), d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small');
-    li.className = (e.n > visto ? 'n ' : '') + (e.u ? 'u' : ''); b.textContent = nomeia(e); s.textContent = quando(e.h) + (e.n > visto ? ' · novo' : ''); d.append(b, s); li.append(i, d); return li;
+    li.className = (e.n > visto ? 'n ' : '') + (e.u ? 'u' : ''); b.textContent = nomeia(e); s.textContent = [onde(e), quando(e.h)].filter(Boolean).join(' · ') + (e.n > visto ? ' · novo' : ''); d.append(b, s); li.append(i, d); return li;
   }));
   $('vz').hidden = evs.length > 0; $('nv').hidden = !novos || vista === 'avisos'; $('nv').textContent = novos > 99 ? '99+' : novos; $('nv').ariaLabel = novos + (novos === 1 ? ' novo' : ' novos');
   if (document.visibilityState !== 'visible') return;

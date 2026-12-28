@@ -16,3 +16,4 @@ async function pede(d, prazo) {
 }
 const NOMES = { not: 'Nova notificação registrada', man: 'Nova manutenção registrada', feito: 'Serviço concluído' };
 const nomeia = e => (e.u ? 'Urgente: ' + NOMES[e.t].charAt(0).toLowerCase() + NOMES[e.t].slice(1) : NOMES[e.t]) || 'Novo registro no Alpínia';
+const onde = e => [e.l, e.p && 'por ' + e.p].filter(Boolean).join(' · '); // local e primeiro nome de quem registrou
