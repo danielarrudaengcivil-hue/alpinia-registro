@@ -52,7 +52,7 @@ button,.b{font:inherit;font-weight:700;min-height:64px;border-radius:12px;border
 /* Fala em texto pelo reconhecimento de voz do próprio navegador, em português.
    A página da equipe (pagina-propria/index.html) leva uma cópia deste arquivo: mude aqui e lá. */
 window.Voz = (() => {
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, android = /Android/.test(navigator.userAgent);
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, android = /Android/.test(navigator.userAgent), ios = /iP(hone|ad|od)/.test(navigator.userAgent) || /Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
   const junta = (a, b) => { a = a.trim(); b = b.trim(); return a && b ? a + " " + b : a || b; }, GRAVE = /not-allowed|audio-capture|language/;
   const SILENCIO = 25000; // só para sozinho depois deste tempo sem nenhuma palavra
   const limpa = s => s.trim().toLowerCase(), inicio = s => limpa(s).split(/\s+/).slice(0, 2).join(" ");
@@ -65,18 +65,23 @@ window.Voz = (() => {
       if (android && fr.length && (aberta ? mesma(fr[fr.length - 1], t) : limpa(fr[fr.length - 1]) === limpa(t))) fr[fr.length - 1] = t; else fr.push(t);
       aberta = palpite; }
     return [fr.reduce(junta, ""), par]; };
+  // no iPhone, depois de uma pausa, o texto recomeça do zero e o que já tinha sido dito some da resposta
+  const conta = s => limpa(s).split(/\s+/).length, recomecou = (a, b) => conta(b) <= conta(a) * .6 && !mesma(a, b);
   let on = false, para = null;
   return { tem: !!SR, junta, ativo: () => on,
-    // texto(definitivo, provisório) recebe sempre a fala inteira desta gravação; fim(erro) avisa que parou; pronto() avisa que já pode falar
-    start(texto, fim, pronto) {
-      let r = null, tot = "", ses = "", par = "", erro = "", falhas = 0, rede = 0, ini = 0, ult = Date.now(), acabou = false, ouviu = false, espera = []; on = true;
-      const avisa = () => { if (!ouviu && on) { ouviu = true; ult = Date.now(); if (pronto) pronto(); } };
-      const guarda = () => { tot = junta(tot, junta(ses, par)); ses = par = ""; };
+    // texto(definitivo, provisório) recebe sempre a fala inteira desta gravação; fim(erro) avisa que parou; pronto() avisa que já pode falar; surdo() avisa que nada foi ouvido até agora
+    start(texto, fim, pronto, surdo) {
+      let r = null, tot = "", ses = "", par = "", erro = "", falhas = 0, rede = 0, ini = 0, ult = Date.now(), acabou = false, ouviu = false, espera = [], antes = "", salvo = "", palavra = false; on = true;
+      const avisa = () => { if (!ouviu && on) { ouviu = true; ult = Date.now(); if (pronto) pronto(); setTimeout(() => { if (on && !palavra && surdo) surdo(); }, 7000); } };
+      const guarda = () => { tot = junta(tot, junta(ses, par)); ses = par = salvo = ""; };
       const acaba = () => { if (acabou) return; acabou = true; on = false; para = null; clearInterval(vigia); if (r) r.onresult = r.onerror = r.onend = r.onstart = r.onaudiostart = null; guarda(); texto(tot, ""); fim(erro || (tot ? "" : "nada")); espera.forEach(f => f()); };
       const liga = () => { if (acabou) return; if (!on) return acaba();
         r = new SR(); r.lang = "pt-BR"; r.interimResults = true; r.continuous = true; ini = Date.now();
         r.onaudiostart = avisa; r.onstart = () => setTimeout(avisa, 700);
-        r.onresult = e => { avisa(); ult = Date.now(); falhas = rede = 0; [ses, par] = le(e.results); texto(junta(tot, ses), par); };
+        r.onresult = e => { avisa(); const [s, p] = le(e.results), velho = junta(ses, par), novo = junta(s, p); if (!novo) return; ult = Date.now(); falhas = rede = 0; palavra = true;
+          if (ios && velho && recomecou(velho, novo)) { antes = tot; salvo = velho; tot = junta(tot, velho); }
+          else if (ios && salvo && conta(salvo) > 1 && limpa(novo).startsWith(limpa(salvo))) { tot = antes; salvo = ""; }
+          ses = s; par = p; texto(junta(tot, ses), par); };
         r.onerror = e => { if (GRAVE.test(e.error)) erro = e.error; else if (e.error === "network" && ++rede > 2) erro = e.error; };
         // o celular encerra a escuta nas pausas: guarda o que ouviu e volta a ouvir na hora
         r.onend = () => { const vazia = !ses && !par; guarda(); if (acabou) return; texto(tot, "");
@@ -120,7 +125,7 @@ const erro=(m,i)=>{$('msg').textContent=m;if(i)$(i).focus()};
 let vb='';const semMic=m=>{$('mic').classList.add('h');$('dica').classList.remove('h');$('dica').textContent=m};
 if(window.Voz.tem){$('mic').classList.remove('h');$('dica').classList.add('h')}
 const pMic=(o,ja)=>{$('mic').setAttribute('aria-pressed',o);$('mic').querySelector('span').textContent=!o?'Falar em vez de digitar':ja?'Pode falar… toque para parar':'Aguarde…'};
-$('mic').onclick=()=>{if(window.Voz.ativo())return window.Voz.stop();$('msg').textContent='';vb=$('desc').value;pMic(true);window.Voz.start((d,p)=>{$('desc').value=window.Voz.junta(vb,window.Voz.junta(d,p)).slice(0,1500);$('desc').scrollTop=$('desc').scrollHeight},e=>{pMic(false);if(/not-allowed|audio-capture|language/.test(e))semMic('O microfone não está liberado nesta página. Toque no campo e use o microfone do teclado.');else if(e==='nada')$('msg').textContent='Não ouvi nada. Tente de novo ou digite.';else if(e)$('msg').textContent='A transcrição falhou. Tente de novo ou digite.'},()=>{pMic(true,true);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}})};
+$('mic').onclick=()=>{if(window.Voz.ativo())return window.Voz.stop();$('msg').textContent='';vb=$('desc').value;pMic(true);window.Voz.start((d,p)=>{if(d||p)$('msg').textContent='';$('desc').value=window.Voz.junta(vb,window.Voz.junta(d,p)).slice(0,1500);$('desc').scrollTop=$('desc').scrollHeight},e=>{pMic(false);if(/not-allowed|audio-capture|language/.test(e))semMic('O microfone não está liberado nesta página. Toque no campo e use o microfone do teclado.');else if(e==='nada')$('msg').textContent='Não ouvi nada. Tente de novo ou digite.';else if(e)$('msg').textContent='A transcrição falhou. Tente de novo ou digite.'},()=>{pMic(true,true);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}},()=>{$('msg').textContent='Ainda não ouvi nada. Se já falou, toque no campo e use o microfone do teclado.'})};
 $('desc').oninput=()=>{if(window.Voz.ativo()){const t=$('desc').value;window.Voz.stop().then(()=>{$('desc').value=t})}};
 $('env').onclick=()=>{if(window.Voz.ativo()){window.Voz.stop().then(()=>$('env').onclick());return}const v=i=>$(i).value.trim();if(!v('nome'))return erro('Informe seu nome.','nome');if(!cls)return erro('Escolha Notificação ou Manutenção.','cn');if(!v('onde'))return erro('Escolha o bloco ou a área comum.','onde');if(ehBl()&&!v('ap'))return erro('Escolha o apartamento ou o local do bloco.','ap');if(lendo)return erro('Espere as fotos ficarem prontas.');const os=tipo==='feito'?lerOs(v('os')):'';if(tipo==='feito'&&v('os')&&!os)return erro('Confira o número da OS. Exemplo: OS-001/2027.',baixa?0:'os');if(tipo==='feito'&&!fotos.length)return erro('Tire a foto do serviço pronto.');if(!fotos.length&&v('desc').length<3)return erro('Tire uma foto ou escreva o que você viu.','desc');
 const local=ehBl()?v('onde')+' '+v('ap'):v('onde'),n=fotos.length;$('env').disabled=true;$('env').textContent='ENVIANDO…';$('msg').textContent='';
