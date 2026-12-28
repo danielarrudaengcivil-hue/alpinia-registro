@@ -13,7 +13,7 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     if (n && u) titulo = nomeia(u); else titulo = 'Os avisos estão funcionando';
   } catch { n = (await guarda.le('conta').catch(() => 0) || 0) + 1; }
   await guarda.poe('conta', n).catch(() => {});
-  await self.registration.showNotification(titulo, { body: n > 1 ? n + ' registros novos. Toque para ver.' : 'Toque para ver.', icon: '../icone-192.png', tag: marca, lang: 'pt-BR' });
+  await self.registration.showNotification(titulo, { body: n > 1 ? n + ' registros novos. Toque para ver.' : 'Toque para ver.', icon: 'natal-192.png', tag: marca, lang: 'pt-BR' });
   if (navigator.setAppBadge) await (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
   for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage('novo');
 })()));
