@@ -28,6 +28,7 @@ button:active,.b:active{opacity:.75}button:disabled{opacity:.6}.s{background:var
 :is(button,input,.b):focus-visible{outline:3px solid #8fa0ec;outline-offset:2px}
 ul{list-style:none;margin:0;padding:0}ul li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}ul li:first-child{border:0}
 ul i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--line)}ul .n i{background:#2438a0}ul .u i{background:#c8141c}ul .n b{font-weight:700}ul b{font-weight:500;display:block}ul small{color:var(--mut);font-size:14px}
+#aj{padding:0 6px}#aj summary{padding:14px 4px;color:var(--mut);font-size:15px;cursor:pointer}
 #msg{color:var(--erro);font-weight:600;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 18px;margin:0 0 12px}#msg:empty{display:none}#msg.ok{color:var(--az)}
 /* abertura animada: a mesma do app de gestão (capa.css) */
 .com-capa{overflow:hidden}
@@ -94,7 +95,7 @@ ul i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--line)}u
 <section id="lista" hidden><h2>Últimos registros da equipe</h2><ul id="l"></ul><p id="vz" class="m">Nenhum registro ainda.</p></section>
 <button id="vt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M5 12l6 6M5 12l6-6"/></svg>Voltar</button>
 <a class="b" id="ges" href="https://claude.ai/artifact/1LmSqjpFjLYJc5VhuGVvG2" target="_blank" rel="noopener" hidden>Abrir o app de gestão</a>
-<section id="aj" hidden><p class="m">Avisos ligados neste celular.</p><button class="s" id="bt">Enviar um aviso de teste</button><button class="s" id="bd">Desligar os avisos</button></section>
+<details id="aj" hidden><summary>Ajustes</summary><button class="s" id="bd">Desligar os avisos</button></details>
 </main>
 <script src="base.js"></script>
 <script>
@@ -122,13 +123,15 @@ function passos(l) {
   l.forEach(t => { const i = document.createElement('li'), s = document.createElement('span'); s.innerHTML = t; i.append(s); $('inst').querySelector('ol').append(i); });
 }
 
+// aviso de teste de 28/12/2026, 10:11 em Manaus: não é registro da equipe, fica fora da lista
+const TESTE = [Date.UTC(2026, 11, 28, 14, 10, 45), Date.UTC(2026, 11, 28, 14, 11, 4)];
 async function atualiza() {
-  const r = await pede({ aviso: 'resumo', chave }), visto = await guarda.le('lido') ?? await guarda.le('visto') ?? 0, novos = Math.max(0, r.seq - visto);
-  $('l').replaceChildren(...r.eventos.slice(-15).reverse().map(e => {
+  const r = await pede({ aviso: 'resumo', chave }), visto = await guarda.le('lido') ?? await guarda.le('visto') ?? 0, evs = r.eventos.filter(e => e.h < TESTE[0] || e.h > TESTE[1]), novos = evs.filter(e => e.n > visto).length;
+  $('l').replaceChildren(...evs.slice(-15).reverse().map(e => {
     const li = document.createElement('li'), i = document.createElement('i'), d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small');
     li.className = (e.n > visto ? 'n ' : '') + (e.u ? 'u' : ''); b.textContent = nomeia(e); s.textContent = quando(e.h) + (e.n > visto ? ' · novo' : ''); d.append(b, s); li.append(i, d); return li;
   }));
-  $('vz').hidden = r.eventos.length > 0; $('nv').hidden = !novos || vista === 'avisos'; $('nv').textContent = novos > 99 ? '99+' : novos; $('nv').ariaLabel = novos + (novos === 1 ? ' novo' : ' novos');
+  $('vz').hidden = evs.length > 0; $('nv').hidden = !novos || vista === 'avisos'; $('nv').textContent = novos > 99 ? '99+' : novos; $('nv').ariaLabel = novos + (novos === 1 ? ' novo' : ' novos');
   if (document.visibilityState !== 'visible') return;
 await guarda.poe('lido', vista === 'avisos' ? r.seq : visto); await guarda.poe('visto', r.seq); await guarda.poe('conta', 0);
   if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
@@ -159,7 +162,6 @@ $('fc').onsubmit = e => { e.preventDefault(); const codigo = $('c').value.replac
 $('bl').onclick = () => { const p = Notification.requestPermission(); // tem de ser a primeira coisa do toque, por exigência do iPhone
   ocupa($('bl'), 'Ligando…', async () => { if (await p !== 'granted') return tela();
     const s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: await guarda.le('pub') }); await pede({ aviso: 'ligar', chave, endereco: s.endpoint }); await tela(); diz('Avisos ligados.', true); }); };
-$('bt').onclick = () => ocupa($('bt'), 'Bloqueie a tela agora…', async () => { const s = await reg.pushManager.getSubscription(); await pede({ aviso: 'testar', chave, endereco: s.endpoint }, 60000); diz('Aviso de teste enviado.', true); });
 $('bd').onclick = () => ocupa($('bd'), 'Desligando…', async () => { const s = await reg.pushManager.getSubscription(); await pede({ aviso: 'desligar', chave, endereco: s.endpoint }); await s.unsubscribe(); await tela(); diz('Avisos desligados neste celular.', true); });
 $('capa').onclick = e => { const b = e.target.closest('a'); if (!b) return; b.classList.add('vai'); setTimeout(() => b.classList.remove('vai'), 320);
   if (b.hash === '#avisos') { e.preventDefault(); setTimeout(() => { vista = 'avisos'; diz(); pronto(); scrollTo(0, 0); atualiza().catch(x => diz(x.message)); }, 220); } };
